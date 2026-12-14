@@ -1,0 +1,19 @@
+{
+  "name": "reso-practice",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Модуль подачи обращений",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "mysql2": "^3.14.1"
+  },
+  "main": "app.js"
+}
