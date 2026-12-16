@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Все обращения</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/account.css">
+    <script src="/static/js/cabinet.js" defer></script>
+</head>
+<body data-page="admin">
+    <header class="portal-header">
+        <nav class="portal-nav" aria-label="Главное меню">
+            <a class="portal-brand" href="/">Обращения по ОМС</a>
+            <a href="/complaint.html">Подать жалобу</a>
+            <a href="/account.html">Мой аккаунт</a>
+            <a href="/admin.html" id="admin-link" aria-current="page" hidden>Все обращения</a>
+        </nav>
+    </header>
+    <main class="portal-main">
+        <h1>Все обращения</h1>
+        <p id="portal-message" role="status">Проверка доступа…</p>
+        <div id="admin-content" hidden>
+            <section class="portal-panel" id="admin-list">
+                <h2>Список обращений</h2>
+                <label for="status-filter">Статус</label>
+                <select id="status-filter">
+                    <option value="all">Все</option>
+                    <option value="pending">Принято</option>
+                    <option value="done">Обработано</option>
+                </select>
+                <div id="complaint-list"></div>
+            </section>
+            <section class="portal-panel" id="admin-detail" hidden>
+                <button class="portal-back" id="back-to-list" type="button">← К списку обращений</button>
+                <h2 id="detail-title" tabindex="-1"></h2>
+                <dl class="portal-facts" id="detail-facts"></dl>
+                <h3>Описание</h3>
+                <p class="portal-text" id="detail-description"></p>
+                <h3>Вложения</h3>
+                <ul id="detail-files"></ul>
+                <form id="reply-form">
+                    <label for="reply-text">Ответ заявителю</label>
+                    <textarea id="reply-text" rows="5" maxlength="6000" required></textarea>
+                    <button class="portal-button" type="submit" id="reply-button">Отправить ответ</button>
+                </form>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

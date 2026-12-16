@@ -124,7 +124,7 @@ function accountPage() {
                 sessionStorage.setItem("resoDbToken", data.token);
                 loginForm.reset();
                 sessionStorage.removeItem("registration");
-                location.assign("/");
+                location.assign("/account.html");
             } else {
                 showAlert(data.message || "Ошибка входа", "error");
             }
@@ -362,7 +362,8 @@ async function complaintPage() {
 
             if (res.ok && data.number) {
                 form.reset();
-                showAlert("Обращение № " + data.number + " сохранено.", "success");
+                sessionStorage.setItem("submittedComplaint", String(data.number));
+                location.assign("/");
             } else {
                 showAlert(data.message || "Ошибка сохранения обращения", "error");
                 if (res.status === 401) {

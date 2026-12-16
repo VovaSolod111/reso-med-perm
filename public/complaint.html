@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>Подать жалобу · РЕСО-Мед</title>
+        <link rel="stylesheet" href="/static/css/main.css">
+    </head>
+    <body data-page="complaint">
+        <header class="site-header">
+            <div class="header-note">
+                <span>Версия для слабовидящих</span>
+            </div>
+            <div class="header-main">
+                <div class="brand">
+                    <span class="brand-label">Страховая медицинская компания</span>
+                    <strong>РЕСО-МЕД</strong>
+                    <span class="brand-caption">Пермский филиал</span>
+                </div>
+                <div class="hotline">
+                    <div>
+                        <span class="phone-number">8 800 200-92-04</span>
+                        <small>Бесплатно и круглосуточно</small>
+                    </div>
+                    <div class="short-phone">
+                        <strong>*208</strong>
+                        <small>С мобильных</small>
+                    </div>
+                </div>
+                <div class="header-links">
+                    <span class="region">Пермский край ▾</span>
+                    <span>Офисы</span>
+                    <span>О компании</span>
+                    <details class="site-menu">
+                        <summary>Меню <span class="menu-icon" aria-hidden="true"></span></summary>
+                        <nav aria-label="Все разделы сайта">
+                            <details class="menu-section">
+                                <summary>О компании</summary>
+                                <span>Общая информация</span>
+                                <span>Документы компании</span>
+                                <span>Показатели деятельности</span>
+                                <span>Отчетность</span>
+                                <span>Вакансии</span>
+                                <span>Отзывы</span>
+                                <span>Новости</span>
+                                <span>Информация об участниках и контролирующих лицах</span>
+                                <span>Страховой базовый стандарт</span>
+                            </details>
+                            <details class="menu-section">
+                                <summary>Полис ОМС</summary>
+                                <span>Программа лояльности</span>
+                                <span>Онлайн заявка на полис ОМС</span>
+                                <span>Проверка полиса ОМС</span>
+                                <span>Полис ОМС на ЕПГУ</span>
+                                <span>Порядок обжалования</span>
+                                <span>Вопросы и ответы</span>
+                            </details>
+                            <details class="menu-section">
+                                <summary>Медицинская помощь</summary>
+                                <span>Диспансеризация</span>
+                                <span>Виды медицинской помощи</span>
+                                <span>Медицинские организации в системе ОМС</span>
+                                <span>Выбор медицинской организации и врача</span>
+                                <span>Как записаться к врачу</span>
+                            </details>
+                            <details class="menu-section">
+                                <summary>Защита прав застрахованных</summary>
+                                <span>Защита прав получателей страховых услуг</span>
+                                <span>Законодательство</span>
+                                <span>Представители СМО и реестр СМО</span>
+                                <span>Права и обязанности застрахованных лиц</span>
+                                <span>Виды нарушений прав застрахованных</span>
+                                <span>Защита персональных данных</span>
+                            </details>
+                            <span>Офисы компании</span>
+                            <span>Ваш регион</span>
+                            <span>Направить обращение</span>
+                            <a href="/complaint.html">Подать жалобу</a>
+                        </nav>
+                    </details>
+                </div>
+            </div>
+            <nav class="quick-nav" aria-label="Главное меню">
+                <span>Как оформить полис</span>
+                <span>Онлайн заявка на полис</span>
+                <span>Скачать выписку о полисе</span>
+                <span>Направить обращение</span>
+                <a href="/">Главная</a>
+                <a href="/account.html">Мой аккаунт</a>
+            </nav>
+        </header>
+        <main>
+            <div class="crumb">
+                Пермский край &nbsp; / &nbsp; Подать жалобу
+            </div>
+                <h1>Подать жалобу</h1>
+            <p class="notice">Обращения рассматриваются в соответствии с Федеральным законом № 59-ФЗ «О порядке рассмотрения обращений граждан» — до 30 календарных дней с момента регистрации. Анонимные обращения не рассматриваются.</p>
+            <div class="account">
+                <a href="/register.html#login" id="entry">Войти в личный кабинет</a><button type="button" class="link" id="logout" hidden>Выйти</button>
+            </div>
+            <form id="mainform">
+                <section>
+                    <h2><i>1</i>Данные заявителя</h2>
+                    <div class="grid three">
+                        <label>Фамилия <b>*</b><input name="surname" type="text" placeholder="Иванов" required maxlength="80" autocomplete="family-name"></label>
+                        <label>Имя <b>*</b><input name="givenName" type="text" placeholder="Пётр" required maxlength="80" autocomplete="given-name"></label>
+                        <label>Отчество<input name="patronymic" type="text" placeholder="Сергеевич"  maxlength="80"></label>
+                        <label>Телефон <b>*</b><input name="phone" type="tel" placeholder="+7 (___) ___-__-__" required autocomplete="tel"></label>
+                        <label>Электронная почта <b>*</b><input name="email" type="email" placeholder="ivanov@example.org" required autocomplete="email"></label>
+                        <label>Полис ОМС (серия и номер) <b>*</b><input name="policy" type="text" placeholder="0000 0000 0000 0000" required inputmode="numeric" maxlength="19" pattern="[0-9 ]{16,19}"></label>
+                    </div>
+                    <p id="lookup" role="status"></p>
+                    <div class="grid two">
+                        <label>Субъект РФ <b>*</b>
+                            <select name="region" required>
+                                <option value="">— выберите регион —</option>
+                                <option>Алтайский край</option>
+                                <option>Кабардино-Балкарская Республика</option>
+                                <option>Красноярский край</option>
+                                <option>Ленинградская область</option>
+                                <option>Москва</option>
+                                <option>Московская область</option>
+                                <option>Орловская область</option>
+                                <option>Пермский край</option>
+                                <option>Республика Башкортостан</option>
+                                <option>Республика Карелия</option>
+                                <option>Республика Хакасия</option>
+                                <option>Санкт-Петербург</option>
+                                <option>Челябинская область</option>
+                                <option>Ярославская область</option>
+                            </select>
+                        </label>
+                        <label>Адрес регистрации<input name="address" type="text" placeholder="г. Пермь, ул. Ленина, д. 1, кв. 2"  maxlength="255"></label>
+                    </div>
+                </section>
+                <section>
+                    <h2><i>2</i>Медицинская организация и врач</h2>
+                    <div class="grid two">
+                        <label>Медицинская организация <b>*</b><input name="clinic" type="text" placeholder="Поликлиника № 5, г. Пермь" required maxlength="255"></label>
+                        <label>ФИО врача (при наличии)<input name="doctor" type="text" placeholder="Иванов Иван Иванович"  maxlength="255"></label>
+                    </div>
+                    <div class="grid three">
+                        <label>Дата приёма / события <b>*</b><input name="eventDate" type="date" placeholder="" required ></label>
+                        <label>Вид помощи
+                            <select name="care">
+                                <option>Амбулаторная (поликлиника)</option>
+                                <option>Стационарная</option>
+                                <option>Дневной стационар</option>
+                                <option>Скорая медицинская помощь</option>
+                            </select>
+                        </label>
+                        <label>Категория обращения <b>*</b>
+                            <select required name="category">
+                                <option value="">— выберите —</option>
+                                <option>Отказ в медицинской помощи</option>
+                                <option>Качество медицинской помощи</option>
+                                <option>Сроки ожидания</option>
+                                <option>Взимание платы</option>
+                                <option>Другое</option>
+                            </select>
+                        </label>
+                    </div>
+                </section>
+                <section>
+                    <h2><i>3</i>Суть обращения</h2>
+                    <label>Опишите ситуацию <b>*</b><textarea required maxlength="6000" name="description" rows="6" placeholder="Опишите факты: что произошло, в какой день, кто присутствовал и какие ваши права, по вашему мнению, были нарушены. Без оскорблений и избыточных личных данных третьих лиц."></textarea></label>
+                    <fieldset>
+                        <legend>Ваши требования</legend>
+                        <div id="demands">
+                            <label><input type="checkbox" name="demands" value="Провести проверку действий врача / организации">Провести проверку действий врача / организации</label>
+                            <label><input type="checkbox" name="demands" value="Провести независимую экспертизу качества медицинской помощи">Провести независимую экспертизу качества медицинской помощи</label>
+                            <label><input type="checkbox" name="demands" value="Принять меры к виновным лицам">Принять меры к виновным лицам</label>
+                            <label><input type="checkbox" name="demands" value="Передать обращение в Росздравнадзор / Минздрав">Передать обращение в Росздравнадзор / Минздрав</label>
+                        </div>
+                    </fieldset>
+                </section>
+                <section>
+                    <h2><i>4</i>Документы и получение ответа</h2>
+                    <label>Приложите материалы (при наличии)</label>
+                    <label class="drop" id="drop"><strong>Прикрепить файлы</strong> или перетащите их сюда<small>Выписки, фото, чеки — PDF, JPG, PNG, DOCX. До 5 файлов, до 10 МБ каждый.</small><input type="file" id="files" multiple accept=".pdf,.jpg,.jpeg,.png,.docx"></label>
+                    <ul id="filelist"></ul>
+                    <fieldset>
+                        <legend>Способ получения ответа <b>*</b></legend>
+                        <label><input type="radio" name="reply" value="email" checked>На электронную почту</label>
+                        <label><input type="radio" name="reply" value="post">Заказным письмом на адрес регистрации</label>
+                    </fieldset>
+                    <div class="consents">
+                        <label><input type="checkbox" required name="consent">Даю согласие на обработку персональных данных в соответствии с Федеральным законом № 152-ФЗ. *</label>
+                        <label><input type="checkbox" required name="confirmation">Подтверждаю достоверность указанных сведений и отсутствие неуважительных выражений в тексте обращения.</label>
+                    </div>
+                </section>
+                <div class="actions">
+                    <button id="submitButton" type="submit">Отправить обращение</button><button id="resetButton" type="reset" class="secondary">Очистить форму</button>
+                </div>
+            </form>
+            <p id="message" class="alert d-none" role="status" tabindex="-1"></p>
+        </main>
+        <footer class="site-footer">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <div class="brand">
+                        <span class="brand-label">Страховая медицинская компания</span>
+                        <strong>РЕСО-МЕД</strong>
+                    </div>
+                    <p class="footer-motto">Мы заинте<span>РЕСО</span>ваны в вашем здоровье!</p>
+                    <div class="hotline">
+                        <div>
+                            <span class="phone-number">8 800 200-92-04</span>
+                            <small>Бесплатно и круглосуточно</small>
+                        </div>
+                        <div class="short-phone">
+                            <strong>*208</strong>
+                            <small>С мобильных</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-contact">
+                    <h3>Центральный офис Пермского филиала ООО «СМК РЕСО-Мед»</h3>
+                    <p>614000, Пермский край, г. Пермь, ул. М. Горького, 9<br>
+                    (Пн–Чт: 9.00–18.00, Пт: 9.00–17.00)</p>
+                    <p>Справочные телефоны по вопросам ОМС:<br>
+                    Отдел страховых представителей: +7 (342) 211-15-22 доб. 1628<br>
+                    Отдел защиты прав застрахованных: +7 (342) 211-15-22 доб. 1630, 1660<br>
+                    График приёма граждан по предварительной записи: Пн 9.00–17.00<br>
+                    Приёмная: +7 (342) 211-15-22 доб. 1601, перерыв 13.00–14.00</p>
+                </div>
+                <div class="footer-contact">
+                    <h3>Территориальный фонд обязательного медицинского страхования Пермского края (ТФОМС Пермского края)</h3>
+                    <p>614060, г. Пермь, ул. Уральская, д. 119<br>
+                    Контакт-центр: 8-800-700-05-61 (бесплатно)</p>
+                    <p>Сайт: www.pkfoms.ru</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div>ООО «СМК РЕСО-МЕД»<br>Лицензия ОС № 0879-01<br></div>
+                <div>
+                    <div class="footer-links"><span>Контакты</span><span>Карта сайта</span><span>Вход для сотрудников</span></div>
+                    <p>Политика обработки персональных данных<br>
+                    <strong>Информация об участниках и контролирующих лицах временно не публикуется</strong></p>
+                </div>
+            </div>
+        </footer>
+        <script src="/static/js/auth.js"></script>
+    </body>
+</html>

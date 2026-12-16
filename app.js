@@ -5,6 +5,8 @@ const bcrypt = require("bcryptjs");
 const crypto = require("crypto");
 const dbConfig = require("./config/db.config.js");
 
+const sendComplaintReply = require("./config/mail.js");
+
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
 
@@ -43,7 +45,7 @@ async function getSessionUser(req) {
     const token = getToken(req);
     if (!token) return null;
     const [results] = await pool.query(
-        "SELECT c.id, c.surname, c.givenName, c.patronymic, c.phone, c.email, c.policy, c.region, c.address FROM sessions s JOIN clients c ON c.id = s.clientId WHERE s.digest = ? AND s.expires > UTC_TIMESTAMP()",
+        "SELECT c.id, c.surname, c.givenName, c.patronymic, c.phone, c.email, c.policy, c.region, c.address, c.role FROM sessions s JOIN clients c ON c.id = s.clientId WHERE s.digest = ? AND s.expires > UTC_TIMESTAMP()",
         [sessionDigest(token)]
     );
     if (results.length === 0) {
@@ -64,6 +66,13 @@ async function requireAuth(req, res, next) {
     } catch (err) {
         databaseError(err, res);
     }
+}
+
+function requireAdmin(req, res, next) {
+    if (req.user.role !== "admin") {
+        return res.status(403).json({ message: "Доступно только администратору" });
+    }
+    next();
 }
 
 app.use("/api", (req, res, next) => {
@@ -191,6 +200,116 @@ app.post("/api/logout", async (req, res) => {
         databaseError(err, res);
     }
 });
+
+// Мои обращения: номер клиента берётся из действующей сессии.
+app.get("/api/my-complaints", requireAuth, async (req, res) => {
+    try {
+        const [complaints] = await pool.query(
+            "SELECT id, submittedAt, category, reply, processedAt, CASE WHEN processedAt IS NOT NULL THEN responseText END AS responseText FROM complaints WHERE clientId = ? ORDER BY id DESC",
+            [req.user.id]
+        );
+        res.json({ complaints });
+    } catch (err) {
+        databaseError(err, res);
+    }
+});
+
+app.get("/api/admin/complaints", requireAuth, requireAdmin, async (req, res) => {
+    try {
+        const [complaints] = await pool.query(
+            "SELECT id, submittedAt, category, clinic, reply, processedAt FROM complaints ORDER BY id DESC"
+        );
+        res.json({ complaints });
+    } catch (err) {
+        databaseError(err, res);
+    }
+});
+
+app.get("/api/admin/complaints/:id", requireAuth, requireAdmin, async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ message: "Некорректный номер обращения" });
+
+    try {
+        const [rows] = await pool.query(
+            "SELECT c.id, c.applicant, c.clinic, c.doctor, c.eventDate, c.care, c.category, c.description, c.demands, c.reply, c.responseText, c.processedAt, u.email FROM complaints c JOIN clients u ON u.id = c.clientId WHERE c.id = ?",
+            [id]
+        );
+        if (!rows.length) return res.status(404).json({ message: "Обращение не найдено" });
+        const [attachments] = await pool.query(
+            "SELECT id, filename, bytes FROM attachments WHERE complaintId = ? ORDER BY id",
+            [id]
+        );
+        res.json({ complaint: rows[0], attachments });
+    } catch (err) {
+        databaseError(err, res);
+    }
+});
+
+app.get("/api/admin/attachments/:id", requireAuth, requireAdmin, async (req, res) => {
+    const id = Number(req.params.id);
+    if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ message: "Некорректный номер файла" });
+
+    try {
+        const [files] = await pool.query("SELECT filename, bytes FROM attachments WHERE id = ?", [id]);
+        if (!files.length) return res.status(404).json({ message: "Файл не найден" });
+        const [parts] = await pool.query("SELECT content FROM attachment_chunks WHERE attachmentId = ? ORDER BY part", [id]);
+        const file = Buffer.concat(parts.map(part => part.content));
+        if (file.length !== files[0].bytes) return res.status(500).json({ message: "Не удалось восстановить файл" });
+        res.attachment(files[0].filename).type("application/octet-stream");
+        res.set("X-Content-Type-Options", "nosniff");
+        res.send(file);
+    } catch (err) {
+        databaseError(err, res);
+    }
+});
+
+app.post("/api/admin/complaints/:id/reply", requireAuth, requireAdmin, express.json(), async (req, res) => {
+    const id = Number(req.params.id);
+    const responseText = text(req.body?.responseText);
+    if (!Number.isSafeInteger(id) || id < 1) return res.status(400).json({ message: "Некорректный номер обращения" });
+    if (!responseText || responseText.length > 6000) {
+        return res.status(400).json({ message: "Напишите ответ длиной до 6000 символов" });
+    }
+
+    let connection;
+    try {
+        connection = await pool.getConnection();
+        await connection.beginTransaction();
+        // Блокировка строки не даёт отправить два ответа одновременно.
+        const [rows] = await connection.query(
+            "SELECT c.reply, c.processedAt, u.email FROM complaints c JOIN clients u ON u.id = c.clientId WHERE c.id = ? FOR UPDATE",
+            [id]
+        );
+        if (!rows.length || rows[0].processedAt) {
+            await connection.rollback();
+            if (!rows.length) return res.status(404).json({ message: "Обращение не найдено" });
+            return res.status(409).json({ message: "Обращение уже обработано" });
+        }
+        const complaint = rows[0];
+        await connection.query("UPDATE complaints SET responseText = ? WHERE id = ?", [responseText, id]);
+
+        if (complaint.reply === "email") {
+            try {
+                await sendComplaintReply(complaint.email, id, responseText);
+            } catch (err) {
+                // Сохраняем текст для повторной отправки, статус остаётся «Принято».
+                await connection.commit();
+                console.error("Ошибка SMTP", err.code || err.name);
+                return res.status(503).json({ message: "Письмо не отправлено. Ответ сохранён, повторите отправку после проверки SMTP." });
+            }
+        }
+
+        await connection.query("UPDATE complaints SET processedAt = UTC_TIMESTAMP() WHERE id = ?", [id]);
+        await connection.commit();
+        res.json({ message: complaint.reply === "email" ? "Ответ отправлен, обращение обработано" : "Ответ сохранён для заказного письма, обращение обработано" });
+    } catch (err) {
+        if (connection) await connection.rollback().catch(() => {});
+        databaseError(err, res);
+    } finally {
+        if (connection) connection.release();
+    }
+});
+
 
 // 4. Подача жалобы (только авторизованным)
 app.post("/api/complaints", requireAuth, express.json({ limit: "70mb" }), async (req, res) => {

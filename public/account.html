@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Мой аккаунт</title>
+    <link rel="stylesheet" href="/static/css/main.css">
+    <link rel="stylesheet" href="/static/css/account.css">
+    <script src="/static/js/cabinet.js" defer></script>
+</head>
+<body data-page="profile">
+    <header class="portal-header">
+        <nav class="portal-nav" aria-label="Главное меню">
+            <a class="portal-brand" href="/">Обращения по ОМС</a>
+            <a href="/complaint.html">Подать жалобу</a>
+            <a href="/account.html" aria-current="page">Мой аккаунт</a>
+            <a href="/admin.html" id="admin-link" hidden>Все обращения</a>
+        </nav>
+    </header>
+    <main class="portal-main">
+        <h1>Мой аккаунт</h1>
+        <p id="portal-message" role="status">Загрузка профиля…</p>
+        <div id="account-content" hidden>
+            <section class="portal-panel">
+                <h2>Профиль</h2>
+                <dl class="portal-facts" id="profile"></dl>
+                <button class="portal-button" type="button" id="sign-out">Выйти</button>
+            </section>
+            <section class="portal-panel" id="my-complaints">
+                <h2>Мои обращения</h2>
+                <div id="complaint-list"></div>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

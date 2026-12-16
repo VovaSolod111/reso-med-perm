@@ -13,7 +13,8 @@
     "bcryptjs": "^2.4.3",
     "dotenv": "^16.6.1",
     "express": "^5.1.0",
-    "mysql2": "^3.14.1"
+    "mysql2": "^3.14.1",
+    "nodemailer": "^10.6.7"
   },
   "main": "app.js"
 }

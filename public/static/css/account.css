@@ -1,0 +1,132 @@
+.portal-header {
+    background: white;
+    border-bottom: 1px solid var(--line);
+}
+
+.portal-nav, .portal-main {
+    width: min(100% - 32px, 920px);
+    margin-inline: auto;
+}
+
+.portal-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    align-items: center;
+    padding: 18px 0;
+}
+
+.portal-brand {
+    margin-right: auto;
+    font-weight: 700;
+}
+
+.portal-nav a[aria-current="page"] {
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.portal-main {
+    padding: 28px 0 56px;
+}
+
+.portal-panel {
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 12px;
+    padding: clamp(16px, 4vw, 32px);
+    margin-block: 0 16px;
+}
+
+.portal-panel h2, .portal-panel h3 {
+    margin: 0 0 10px;
+}
+
+.portal-facts {
+    display: grid;
+    grid-template-columns: minmax(100px, 1fr) 2fr;
+    gap: 8px 18px;
+    margin: 0 0 20px;
+}
+
+.portal-facts dt {
+    font-weight: 700;
+}
+
+.portal-facts dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.portal-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 20px;
+    align-items: center;
+    margin-block: 20px;
+}
+
+.portal-button {
+    display: inline-block;
+    border: 0;
+    border-radius: 6px;
+    background: var(--dark);
+    color: white;
+    padding: 10px 16px;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.portal-button:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+.portal-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.portal-item:last-child {
+    border-bottom: 0;
+}
+
+.portal-item p {
+    margin: 6px 0;
+}
+
+.portal-back {
+    background: none;
+    border: 0;
+    color: var(--dark);
+    text-decoration: underline;
+    padding: 0;
+    margin-bottom: 14px;
+    font: inherit;
+    cursor: pointer;
+}
+
+.portal-text {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.portal-note {
+    color: #53675c;
+}
+
+#portal-message {
+    padding: 10px 14px;
+    border-radius: 6px;
+    background: var(--pale);
+}
+
+#portal-message.error {
+    background: #fff0ef;
+    color: #842e20;
+}
+
+[hidden] {
+    display: none !important;
+}

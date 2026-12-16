@@ -13,7 +13,8 @@ CREATE TABLE IF NOT EXISTS clients (
     policy VARCHAR(16) NOT NULL UNIQUE,
     region VARCHAR(100) NOT NULL,
     address VARCHAR(255) NOT NULL DEFAULT '',
-    passwordHash VARCHAR(200) NOT NULL
+    passwordHash VARCHAR(200) NOT NULL,
+    role ENUM('client', 'admin') NOT NULL DEFAULT 'client'
 );
 
 -- Сессии пользователей
@@ -25,7 +26,7 @@ CREATE TABLE IF NOT EXISTS sessions (
     FOREIGN KEY (clientId) REFERENCES clients(id) ON DELETE CASCADE
 );
 
--- Обращения клиентов
+-- Обращения клиентов и ответы администратора
 CREATE TABLE IF NOT EXISTS complaints (
     id INT PRIMARY KEY AUTO_INCREMENT,
     clientId INT NOT NULL,
@@ -42,11 +43,13 @@ CREATE TABLE IF NOT EXISTS complaints (
     reply VARCHAR(10) NOT NULL,
     consent BOOLEAN NOT NULL,
     confirmation BOOLEAN NOT NULL,
+    responseText TEXT NULL,
+    processedAt DATETIME NULL,
     UNIQUE (clientId, requestKey),
     FOREIGN KEY (clientId) REFERENCES clients(id)
 );
 
--- Прикреплённые к обращению файлы
+-- Данные о прикреплённых файлах
 CREATE TABLE IF NOT EXISTS attachments (
     id INT PRIMARY KEY AUTO_INCREMENT,
     complaintId INT NOT NULL,
@@ -55,19 +58,11 @@ CREATE TABLE IF NOT EXISTS attachments (
     FOREIGN KEY (complaintId) REFERENCES complaints(id) ON DELETE CASCADE
 );
 
--- Содержимое прикреплённых файлов
+-- Содержимое прикреплённых файлов, разбитое на части
 CREATE TABLE IF NOT EXISTS attachment_chunks (
     attachmentId INT NOT NULL,
     part SMALLINT NOT NULL,
     content MEDIUMBLOB NOT NULL,
     PRIMARY KEY (attachmentId, part),
     FOREIGN KEY (attachmentId) REFERENCES attachments(id) ON DELETE CASCADE
-);
-
--- Тестовый зарегистрированный клиент (пароль: PracticeDemo42!)
-INSERT INTO clients (surname, givenName, patronymic, phone, email, policy, region, address, passwordHash)
-VALUES (
-    'Учебный', 'Пётр', 'Сергеевич', '+70000000000', 'demo@example.invalid',
-    '0000000000000001', 'Пермский край', 'Учебный адрес, дом 1',
-    '$2a$10$vswgVZ7zzThSU.MzlOX1O.YETEHC7wITlyz2kExgJ.IkWllYcHbEO'
 );
