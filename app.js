@@ -504,3 +504,26 @@ app.use((req, res) => {
 });
 
 app.listen(PORT, "0.0.0.0", () => console.log(`Сервер запущен на порту ${PORT}`));
+
+const tls = require("tls");
+
+const test = tls.connect({
+    host: "smtp.rambler.ru",
+    port: 465
+});
+
+test.setTimeout(10000);
+
+test.on("secureConnect", () => {
+    console.log("Соединение с SMTP установлено");
+    test.end();
+});
+
+test.on("timeout", () => {
+    console.log("SMTP недоступен с сервера Amvera");
+    test.destroy();
+});
+
+test.on("error", (err) => {
+    console.log("Ошибка проверки SMTP:", err.message);
+});
